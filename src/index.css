@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* ---------- Global color variables ----------
+   Single source of truth for the brand palette. utils/theme.js reads these so the
+   MUI theme stays in sync, and the @theme block below exposes them to Tailwind. */
+:root {
+  /* Brand palette: Black, Vibe Purple, White */
+  --primary-color: #ac58e9;
+  --secondary-color: #8e3fcb;
+  --background-color: #f8f5fb;
+  --surface-color: #ffffff;
+  --text-primary: #0a0a0a;
+  --text-secondary: #625b6e;
+  --border-color: #e6dff0;
+  --success-color: #16a34a;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --row-hover-color: #f3eafb;
+
+  --sidebar-bg: #000000;
+  --sidebar-text: #b9b2c4;
+  --sidebar-text-active: #ffffff;
+  --sidebar-border: #2a2433;
+
+  --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}
+
+/* ---------- Tailwind theme ----------
+   Maps the variables above to utilities: bg-primary, text-muted, border-line, ... */
+@theme inline {
+  --color-primary: var(--primary-color);
+  --color-secondary: var(--secondary-color);
+  --color-background: var(--background-color);
+  --color-surface: var(--surface-color);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-line: var(--border-color);
+  --color-success: var(--success-color);
+  --color-warning: var(--warning-color);
+  --color-danger: var(--danger-color);
+  --color-row-hover: var(--row-hover-color);
+
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-active: var(--sidebar-text-active);
+  --color-sidebar-line: var(--sidebar-border);
+
+  --font-sans: var(--font-family);
+}
+
+@theme {
+  --radius-card: 10px;
+  --shadow-card: 0 1px 2px rgba(10, 10, 10, 0.06);
+
+  /* Lead add/edit modal animations */
+  --animate-modal-fade: modal-fade-in 0.2s ease;
+  --animate-modal-slide: modal-slide-in 0.25s ease;
+
+  @keyframes modal-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes modal-slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* ---------- Global styles that cannot live on a single element ---------- */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-family);
+    line-height: normal;
+    background: var(--background-color);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Plain links (react-router <Link>) use the brand color everywhere */
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--secondary-color);
+  }
+}
